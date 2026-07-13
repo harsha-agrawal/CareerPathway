@@ -27,17 +27,15 @@ if st.button("Generate AI Roadmap"):
             except Exception as e:
                 st.error(f"Generation failed: {e}")
 
-# If a roadmap exists, render it using your existing UI components
 if "active_pathway_data" in st.session_state:
     pathway = st.session_state.active_pathway_data
-    
+
     st.markdown(f"## {pathway['icon']} {pathway['title']}")
     st.write(pathway['tagline'])
-    
+
     for level in pathway['levels']:
         with st.expander(level['name']):
             st.write(level['summary'])
-            # Render categories dynamically based on what the AI generated
             for cat, resources in level['resources'].items():
                 st.subheader(cat.capitalize())
                 for res in resources:
